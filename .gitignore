@@ -1,0 +1,13 @@
+.env
+.env/
+__pycache__/
+*.pyc
+
+uploaded_document.pdf
+
+.vscode/
+.idea/
+
+.DS_Store
+
+*.log
