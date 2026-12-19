@@ -1,0 +1,639 @@
+{
+  "description": "Synthetic B2B SaaS support corpus. Fictional policies and error codes.",
+  "passages": [
+    "Team documentation — Removing an employee from a workspace does not delete authored projects.",
+    "Mobile documentation — Downloading files on cellular data can be disabled.",
+    "Backups documentation — Enterprise workspaces receive automated backups every four hours.",
+    "Security documentation — SEC-687 means a device certificate has expired. Renew the certificate.",
+    "Integrations documentation — The CRM integration synchronizes contacts every hour.",
+    "Data import documentation — JSON imports require an array of objects at the top level.",
+    "Authentication documentation — AUTH-017 means the SSO audience is incorrect. Set the audience URL to the workspace identifier.",
+    "Billing documentation — BIL-104 means the card issuer declined an automatic renewal. Update the payment card in Billing.",
+    "Team documentation — An invitation expires 72 hours after being sent.",
+    "API documentation — Personal access tokens expire after 180 days.",
+    "Data retention documentation — Project deletion is recorded in the activity log.",
+    "Usage documentation — Standard accounts include 2,000 processing credits per billing cycle.",
+    "Data import documentation — A full import replaces records in the destination collection.",
+    "Automation documentation — Automation drafts are editable without changing the published version.",
+    "Projects documentation — Tasks can be reassigned without changing their due dates.",
+    "Messaging documentation — Deleted messages cannot be recovered by end users.",
+    "API documentation — Service account tokens can be rotated without deleting the account.",
+    "Data retention documentation — Activity logs for Standard customers are kept for 90 days.",
+    "Reports documentation — Starter accounts can export individual reports as CSV only.",
+    "Billing documentation — BIL-140 means the billing address does not match the payment card. Edit the address and retry.",
+    "Projects documentation — A project's default time zone can be changed by the owner.",
+    "Authentication documentation — An administrator can revoke all active user sessions from the Security dashboard.",
+    "API documentation — API-407 means a request signature is outside the five-minute clock tolerance. Synchronize the client clock.",
+    "Data import documentation — Import failures are listed in a downloadable error report.",
+    "Mobile documentation — Biometric unlock can be enabled in local security settings.",
+    "Messaging documentation — MSG-337 means a recipient has disabled direct messaging. Use a shared channel if appropriate.",
+    "API documentation — API version v2 accepts JSON only for request bodies.",
+    "Integrations documentation — The calendar integration synchronizes events every ten minutes.",
+    "Billing documentation — Receipts are emailed automatically to the billing contact after a successful payment.",
+    "Security documentation — Audit log exports are signed with a checksum.",
+    "Reports documentation — Report names are unique within a folder.",
+    "Data import documentation — IMP-152 indicates that two records have the same external ID. Remove duplicates and retry.",
+    "Authentication documentation — AUTH-071 means the SSO assertion is signed with an expired certificate. Renew the identity provider certificate.",
+    "Reports documentation — All downloaded report timestamps use UTC.",
+    "Projects documentation — PRJ-292 means the selected template was removed. Pick an available template.",
+    "Team documentation — A suspended member retains project assignments.",
+    "Team documentation — A guest can view only the projects explicitly shared with them.",
+    "Security documentation — Data at rest is encrypted using AES-256.",
+    "Reports documentation — RPT-312 indicates that the report's data source has been deleted. Choose another data source.",
+    "Usage documentation — USE-456 means the processing credit balance is exhausted. Purchase more credits or wait for renewal.",
+    "Usage documentation — Advanced accounts include 15,000 processing credits per billing cycle.",
+    "Team documentation — A workspace owner can transfer ownership to another verified member.",
+    "Authentication documentation — Password reset emails contain a one-use link that expires after 25 minutes.",
+    "Permissions documentation — Only the project owner may change its visibility.",
+    "Messaging documentation — A direct message may contain up to 4,000 characters.",
+    "Webhooks documentation — WH-206 indicates that the receiver sent a redirection status. Use the final HTTPS endpoint.",
+    "Data import documentation — Dates in imported data must use ISO 8601 format.",
+    "Backups documentation — Workspace owners can initiate manual snapshots.",
+    "Automation documentation — AUT-830 means the action references a deleted connection. Reauthorize a connection.",
+    "Integrations documentation — INT-930 indicates a missing OAuth scope. Grant the requested permission.",
+    "Backups documentation — Recovery jobs do not overwrite existing projects unless overwrite is explicitly selected.",
+    "Search documentation — A minus sign before a term excludes documents containing that term.",
+    "Backups documentation — BKP-380 indicates the encryption key is inaccessible. Restore key permissions.",
+    "Permissions documentation — Explicit project permissions override workspace defaults.",
+    "API documentation — API-470 means the signing algorithm is unsupported. Use HMAC-SHA256.",
+    "Billing documentation — Annual subscriptions may be refunded within 14 calendar days of the initial purchase, provided usage stays below 100 credits.",
+    "Messaging documentation — A channel announcement may contain up to 12,000 characters.",
+    "Security documentation — SEC-678 means the connection originates outside the IP allowlist. Use an approved network.",
+    "Authentication documentation — A recovery code is consumed when used and cannot be reused.",
+    "Notifications documentation — Email notification digests can be scheduled daily or weekly.",
+    "Backups documentation — BKP-308 indicates the destination has insufficient storage. Free space before retrying.",
+    "Reports documentation — Chart exports use PNG images with transparent backgrounds.",
+    "Projects documentation — Project templates can contain predefined labels.",
+    "Usage documentation — Only workspace owners can purchase additional credits.",
+    "Data retention documentation — Account deletion requests have a seven-day cancellation window.",
+    "Automation documentation — Parallel branches allow up to three concurrent paths.",
+    "Integrations documentation — A personal integration is disconnected when its user account is removed.",
+    "Authentication documentation — Device approvals are retained for 90 days.",
+    "Authentication documentation — An account is temporarily locked after six consecutive failed password attempts.",
+    "Usage documentation — Credit usage reports break down consumption by project.",
+    "Permissions documentation — Group permissions update within five minutes of membership changes.",
+    "Usage documentation — Unused promotional credits expire 180 days after issuance.",
+    "Team documentation — The member directory shows last active dates for internal users.",
+    "Notifications documentation — Mention alerts are sent immediately even if a digest is enabled.",
+    "Messaging documentation — Pinned announcements remain visible at the top of their channel.",
+    "API documentation — Pagination cursors remain valid for 10 minutes.",
+    "Backups documentation — Backup snapshots are retained for 35 days.",
+    "Automation documentation — Automation templates can be duplicated into another project.",
+    "Webhooks documentation — Delivery logs are retained for 14 days.",
+    "Security documentation — Security notifications are sent to all workspace owners.",
+    "Notifications documentation — Users can mute an individual project without muting other projects.",
+    "Integrations documentation — Custom integration names may contain up to 60 characters.",
+    "Backups documentation — Exported backups are encrypted using AES-256.",
+    "Data retention documentation — RET-264 means a retention policy is missing. Assign a retention rule to the collection.",
+    "Permissions documentation — PER-166 indicates inheritance from a parent folder prevents permission changes. Edit the parent's access settings.",
+    "Reports documentation — RPT-321 indicates that a report exceeds the permitted date range. Shorten the selected period.",
+    "Authentication documentation — Changing your password does not revoke existing personal API tokens.",
+    "Permissions documentation — A viewer can read project contents but cannot edit them.",
+    "Data import documentation — IMP-125 indicates that a required field is absent. Map the missing field.",
+    "Usage documentation — A failed processing job does not consume credits.",
+    "Team documentation — TEAM-510 means an invitation is already pending. Resend from the Members tab.",
+    "Notifications documentation — NTF-141 means push permission was revoked at the operating system level. Enable notification permissions.",
+    "Permissions documentation — Viewer downloads may be disabled independently of viewing access.",
+    "Backups documentation — Team workspaces receive automated backups every 24 hours.",
+    "Projects documentation — A project duplicate copies tasks but excludes comments.",
+    "Automation documentation — AUT-803 means a required action input is empty. Map the missing input and publish again.",
+    "Files documentation — File names are limited to 150 characters.",
+    "Mobile documentation — Offline changes synchronize when an internet connection returns.",
+    "Integrations documentation — INT-903 indicates the connected application's OAuth grant was revoked. Reconnect the application.",
+    "Webhooks documentation — Webhook signing secrets are visible once when an endpoint is created.",
+    "Usage documentation — Usage dashboards refresh every hour.",
+    "Billing documentation — Invoices can be downloaded only by workspace owners from the Billing history tab.",
+    "Files documentation — Archived folders are read-only until restored.",
+    "Mobile documentation — MOB-576 means synchronization authentication expired. Sign in again.",
+    "Search documentation — Facet filters include author, project and last modified date.",
+    "Search documentation — Search history is stored locally in the browser.",
+    "Data retention documentation — Activity logs for regulated customers are kept for 365 days.",
+    "Data import documentation — An import preview shows the first 20 validated records.",
+    "Security documentation — IP allowlist changes take effect within five minutes.",
+    "Data retention documentation — Inactive trial workspaces are purged 60 days after trial expiration.",
+    "Usage documentation — The daily spend cap resets at midnight UTC.",
+    "Data import documentation — CSV imports require a header row naming each field.",
+    "Reports documentation — Report schedules may be hourly or daily.",
+    "API documentation — The audit endpoint records requests for seven days.",
+    "Messaging documentation — Message reactions may be added by any channel member.",
+    "Data retention documentation — Legal holds can apply to a single project or an entire workspace.",
+    "Permissions documentation — An editor may add comments to project tasks.",
+    "Data retention documentation — RET-246 means a legal hold prevents permanent deletion. Contact the compliance administrator.",
+    "Data import documentation — An incremental import updates records with matching external IDs.",
+    "Files documentation — Enterprise workspaces accept uploads up to 500 MB per file.",
+    "Notifications documentation — Mobile push notifications support the quiet hours configured on the user profile.",
+    "Automation documentation — Failed automations stop at the failing action by default.",
+    "Billing documentation — Tax exemption requests normally take five business days to review.",
+    "Notifications documentation — NTF-114 means the destination email bounced. Verify and update the email address.",
+    "Messaging documentation — Sent messages can be edited within 30 minutes.",
+    "Integrations documentation — An integration can be temporarily paused from Connected Apps.",
+    "Notifications documentation — System-wide security alerts cannot be disabled.",
+    "Team documentation — Guests cannot invite new members.",
+    "Webhooks documentation — WH-260 indicates that the receiver timed out. Return a response within eight seconds.",
+    "Search documentation — Search indexes newly edited documents within two minutes.",
+    "Search documentation — Double quotes request an exact phrase match.",
+    "API documentation — Sandbox API clients are limited to 30 requests per minute.",
+    "Search documentation — SRC-652 means the query syntax is invalid. Check quoted phrases and operators.",
+    "Integrations documentation — Integration sync logs show the most recent 50 attempts.",
+    "Security documentation — A penetration test report can be requested by enterprise customers.",
+    "Projects documentation — Project owners receive a weekly activity summary.",
+    "Files documentation — Files in Trash still count toward the storage quota.",
+    "Mobile documentation — Offline edits are supported in the mobile application for notes and checklists.",
+    "Permissions documentation — Access requests are routed to the project owner.",
+    "Automation documentation — Run history includes execution duration and the final status.",
+    "Webhooks documentation — Endpoint deletion immediately stops future deliveries.",
+    "Projects documentation — PRJ-229 means a project name conflicts with an archived project. Choose another name.",
+    "Authentication documentation — SSO is required for managed enterprise workspaces only.",
+    "API documentation — Sandbox data is reset on the first Monday of each month.",
+    "Search documentation — SRC-625 means the search index is rebuilding. Retry in ten minutes.",
+    "Automation documentation — Disabled automations preserve their configurations.",
+    "Permissions documentation — An editor may modify project content but cannot transfer ownership.",
+    "Files documentation — Standard workspaces accept uploads up to 80 MB per file.",
+    "Search documentation — Search results respect the current user's access permissions.",
+    "Reports documentation — Team accounts can export individual reports as CSV, PDF and XLSX.",
+    "Data retention documentation — User profile edits are not tracked at field level.",
+    "Integrations documentation — A read-only integration cannot write records to external applications.",
+    "Authentication documentation — A lost authenticator can be replaced using a previously saved recovery code.",
+    "Team documentation — Owners may assign two additional administrators.",
+    "Notifications documentation — A muted project still appears in the activity feed.",
+    "Search documentation — Archived content is excluded from search unless the archive filter is enabled.",
+    "Files documentation — Deleted files are recoverable from Trash for 21 days.",
+    "Search documentation — Only text from PDFs under 80 pages is indexed.",
+    "Mobile documentation — MOB-567 means device storage is insufficient for offline cache. Free local storage.",
+    "Security documentation — Standard workspaces support IP allowlists with up to 20 CIDR ranges.",
+    "Notifications documentation — Notification preferences follow the signed-in user across browser sessions.",
+    "Mobile documentation — The mobile application requires iOS 16 or Android 12 and later.",
+    "Reports documentation — Scheduled reports may have up to ten recipients.",
+    "Messaging documentation — A mention can notify an entire channel if sent by a moderator.",
+    "Notifications documentation — Digest generation uses the user's selected time zone.",
+    "Mobile documentation — The mobile application can scan QR codes to join a workspace.",
+    "API documentation — Production API clients are limited to 120 requests per minute.",
+    "Billing documentation — Monthly subscription payments are final. Cancel from Billing to stop the next renewal.",
+    "Automation documentation — An automation can run at most once per minute.",
+    "Projects documentation — Free workspaces may contain up to five active projects.",
+    "Integrations documentation — Only administrators may install organization-wide integrations.",
+    "Webhooks documentation — Subscriptions may select one or many event types.",
+    "Backups documentation — Backup manifests include file counts and checksums.",
+    "Security documentation — Enterprise workspaces support IP allowlists with up to 200 CIDR ranges.",
+    "Messaging documentation — Unread counters clear when a channel is opened.",
+    "Webhooks documentation — Webhook delivery retries occur at one, five and thirty minutes after a failed attempt.",
+    "Permissions documentation — PER-616 indicates the target user is outside the permitted sharing group. Add them to the group first.",
+    "Security documentation — New security policy changes are recorded in an audit log.",
+    "Projects documentation — Archived projects do not count against active project limits.",
+    "Data import documentation — Imports support UTF-8 text encoding.",
+    "Webhooks documentation — Paused endpoints retain configuration but receive no new events.",
+    "Webhooks documentation — A receiving application should deduplicate events by event_id.",
+    "Files documentation — UPL-281 indicates an unsupported file extension. Convert the file to an approved format.",
+    "Billing documentation — Renewals use the credit card saved at midnight UTC on the renewal date.",
+    "Billing documentation — Unused credits expire at the end of the billing cycle.",
+    "Backups documentation — Incremental backups contain only changes since the preceding snapshot.",
+    "Projects documentation — Professional workspaces may contain up to 100 active projects.",
+    "Files documentation — UPL-218 indicates that the destination folder is read-only. Ask the folder owner for edit access.",
+    "Data retention documentation — Administrators can export activity logs before the retention period ends.",
+    "Usage documentation — USE-465 means a configured daily spend cap was reached. Ask an owner to increase the cap.",
+    "Files documentation — Approved file formats include PDF, CSV, TXT and PNG.",
+    "Mobile documentation — The application uses the device language by default.",
+    "Reports documentation — Shared reports are refreshed every 15 minutes.",
+    "Webhooks documentation — Webhook test events have the prefix tst_ in their event IDs.",
+    "Team documentation — TEAM-501 means an invitation was sent to a blocked domain. Allow the domain in workspace settings.",
+    "Automation documentation — An automation may contain at most 12 action steps.",
+    "Mobile documentation — Locally cached content is cleared when signing out.",
+    "Billing documentation — Changing the billing contact requires an owner to confirm via email.",
+    "Files documentation — Public sharing links can be revoked from the file's Share menu.",
+    "Messaging documentation — MSG-373 means a message attachment exceeds the size limit. Compress or remove it."
+  ],
+  "questions": [
+    [
+      "paraphrase",
+      "Can I switch off a workflow temporarily and keep its setup?",
+      [
+        145
+      ]
+    ],
+    [
+      "exact",
+      "How many failed password attempts trigger a lock?",
+      [
+        68
+      ]
+    ],
+    [
+      "paraphrase",
+      "Can I give an existing task to someone else and keep its deadline?",
+      [
+        14
+      ]
+    ],
+    [
+      "paraphrase",
+      "Will my notes from a train ride with no signal arrive later?",
+      [
+        97
+      ]
+    ],
+    [
+      "paraphrase",
+      "Can I arrange for a report to be sent every 60 minutes?",
+      [
+        112
+      ]
+    ],
+    [
+      "exact",
+      "What operating system versions does the mobile application require?",
+      [
+        161
+      ]
+    ],
+    [
+      "identifier",
+      "RPT-312 prevents rendering. How do I fix it?",
+      [
+        38
+      ]
+    ],
+    [
+      "multi",
+      "Explain expiry and single-use restrictions for password reset links and two-factor recovery codes.",
+      [
+        42,
+        58
+      ]
+    ],
+    [
+      "paraphrase",
+      "What happens two months after an unused trial runs out?",
+      [
+        109
+      ]
+    ],
+    [
+      "exact",
+      "When do unread counters clear?",
+      [
+        174
+      ]
+    ],
+    [
+      "paraphrase",
+      "My phone was stolen and I cannot generate the login numbers. What saved item will let me in?",
+      [
+        152
+      ]
+    ],
+    [
+      "multi",
+      "Compare length restrictions for private messages and channel announcements.",
+      [
+        44,
+        56
+      ]
+    ],
+    [
+      "identifier",
+      "Why is deletion blocked by RET-246?",
+      [
+        117
+      ]
+    ],
+    [
+      "exact",
+      "How many concurrent parallel paths are supported?",
+      [
+        65
+      ]
+    ],
+    [
+      "paraphrase",
+      "Where can I stop synchronization briefly without uninstalling the connection?",
+      [
+        125
+      ]
+    ],
+    [
+      "multi",
+      "Which report file types are available to Starter versus Team accounts?",
+      [
+        18,
+        149
+      ]
+    ],
+    [
+      "exact",
+      "Which formats are accepted for upload?",
+      [
+        190
+      ]
+    ],
+    [
+      "paraphrase",
+      "Can I silence just one noisy project?",
+      [
+        80
+      ]
+    ],
+    [
+      "multi",
+      "Compare request throughput limits for live and test environments.",
+      [
+        166,
+        131
+      ]
+    ],
+    [
+      "paraphrase",
+      "Can a moderator bring something to everyone's attention at once?",
+      [
+        163
+      ]
+    ],
+    [
+      "paraphrase",
+      "How frequently must I replace my own access credential before it stops working?",
+      [
+        9
+      ]
+    ],
+    [
+      "exact",
+      "How long is a pagination cursor valid?",
+      [
+        75
+      ]
+    ],
+    [
+      "exact",
+      "Who may install integrations for an entire organization?",
+      [
+        170
+      ]
+    ],
+    [
+      "identifier",
+      "BIL-104 appeared after renewal. What should I do?",
+      [
+        7
+      ]
+    ],
+    [
+      "paraphrase",
+      "Can I replace a machine credential while keeping its identity?",
+      [
+        16
+      ]
+    ],
+    [
+      "paraphrase",
+      "I sent a typo ten minutes ago. Can I correct it?",
+      [
+        124
+      ]
+    ],
+    [
+      "paraphrase",
+      "Can I make changes to an unpublished version while the current workflow keeps working?",
+      [
+        13
+      ]
+    ],
+    [
+      "multi",
+      "State both the maximum number of action steps and the fastest scheduling frequency.",
+      [
+        195,
+        168
+      ]
+    ],
+    [
+      "identifier",
+      "What causes UPL-218 even when the file type is valid?",
+      [
+        187
+      ]
+    ],
+    [
+      "multi",
+      "Compare activity history retention for Standard and regulated customers.",
+      [
+        17,
+        106
+      ]
+    ],
+    [
+      "multi",
+      "Compare the active project capacity for Free and Professional workspaces.",
+      [
+        169,
+        186
+      ]
+    ],
+    [
+      "paraphrase",
+      "Can I put inactive work away to make room without permanently erasing it?",
+      [
+        178
+      ]
+    ],
+    [
+      "identifier",
+      "How should I troubleshoot AUTH-071?",
+      [
+        32
+      ]
+    ],
+    [
+      "paraphrase",
+      "I erased a document two weeks ago. Can I bring it back?",
+      [
+        156
+      ]
+    ],
+    [
+      "identifier",
+      "What does AUT-803 mean?",
+      [
+        95
+      ]
+    ],
+    [
+      "multi",
+      "Which content can be edited offline and what happens to local cached content on logout?",
+      [
+        137,
+        196
+      ]
+    ],
+    [
+      "identifier",
+      "PRJ-229 appears when I create a project. What should I change?",
+      [
+        141
+      ]
+    ],
+    [
+      "exact",
+      "Can system-wide security alerts be disabled?",
+      [
+        126
+      ]
+    ],
+    [
+      "multi",
+      "Compare how often calendar events and CRM contacts are synchronized.",
+      [
+        27,
+        4
+      ]
+    ],
+    [
+      "identifier",
+      "An integration reports INT-903. How do I restore access?",
+      [
+        98
+      ]
+    ],
+    [
+      "paraphrase",
+      "I suspect someone still has access on another computer. How can an admin sign them out everywhere?",
+      [
+        21
+      ]
+    ],
+    [
+      "multi",
+      "Compare what controls delivery timing of email digests and mobile push alerts.",
+      [
+        59,
+        120
+      ]
+    ],
+    [
+      "paraphrase",
+      "How do I stop outsiders opening a link I previously sent them?",
+      [
+        198
+      ]
+    ],
+    [
+      "identifier",
+      "How do I resolve NTF-114?",
+      [
+        123
+      ]
+    ],
+    [
+      "paraphrase",
+      "Can I preserve a record of past actions before the system clears them out?",
+      [
+        188
+      ]
+    ],
+    [
+      "paraphrase",
+      "How stale might the numbers in a report someone shared with me be?",
+      [
+        192
+      ]
+    ],
+    [
+      "exact",
+      "What time zone do downloadable reports use?",
+      [
+        33
+      ]
+    ],
+    [
+      "paraphrase",
+      "If someone tags my name, will I need to wait for the weekly summary?",
+      [
+        73
+      ]
+    ],
+    [
+      "identifier",
+      "What does MSG-337 mean?",
+      [
+        25
+      ]
+    ],
+    [
+      "identifier",
+      "API-407 occurs on my otherwise correctly signed request. What should I check?",
+      [
+        22
+      ]
+    ],
+    [
+      "paraphrase",
+      "I bought a year last week and used only 30 credits. Can I get my money back?",
+      [
+        55
+      ]
+    ],
+    [
+      "identifier",
+      "What can I do about MOB-567?",
+      [
+        158
+      ]
+    ],
+    [
+      "paraphrase",
+      "How do I avoid consuming my phone's mobile internet allowance for files?",
+      [
+        1
+      ]
+    ],
+    [
+      "paraphrase",
+      "How can I prevent another charge for next month's service?",
+      [
+        167
+      ]
+    ],
+    [
+      "exact",
+      "How long does a user have to cancel an account deletion request?",
+      [
+        64
+      ]
+    ],
+    [
+      "exact",
+      "Which items are excluded when a project is duplicated?",
+      [
+        94
+      ]
+    ],
+    [
+      "multi",
+      "Compare reimbursement rules for yearly and monthly subscriptions.",
+      [
+        55,
+        167
+      ]
+    ],
+    [
+      "exact",
+      "Who may download invoices from Billing history?",
+      [
+        101
+      ]
+    ],
+    [
+      "multi",
+      "Compare the maximum individual upload sizes for Standard and Enterprise.",
+      [
+        147,
+        119
+      ]
+    ],
+    [
+      "paraphrase",
+      "Will a connection tied to a former employee remain usable after deleting their account?",
+      [
+        66
+      ]
+    ]
+  ]
+}

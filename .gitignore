@@ -11,3 +11,15 @@ uploaded_document.pdf
 .DS_Store
 
 *.log
+
+.benchmark_cache/
+
+evaluation_results/
+
+# Local virtual environments and generated benchmark outputs
+env/
+.venv/
+venv/
+.ipynb_checkpoints/
+bm25.csv
+comparison.csv

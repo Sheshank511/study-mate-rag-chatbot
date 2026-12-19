@@ -1,0 +1,30 @@
+{
+  "passages": [
+    "Annual plan refunds are available within 14 days of purchase.",
+    "Monthly plans cannot be refunded. Cancellation stops the next renewal.",
+    "A password reset link expires after 30 minutes. Request another from the login page.",
+    "ERR-42 indicates an expired API token. Generate a new key under Developer Settings.",
+    "ERR-24 means the file exceeds the upload limit of 25 MB.",
+    "Only workspace owners can download invoices from Billing.",
+    "Trial accounts allow three collaborators for seven days.",
+    "Deleted projects remain in Trash for 30 days before permanent removal.",
+    "Pro accounts can export reports as CSV and PDF.",
+    "The free plan allows a single project and no report exports.",
+    "To change the billing email, contact support with the workspace ID.",
+    "Two-factor authentication can be restored with a backup code."
+  ],
+  "questions": [
+    ["exact","What does ERR-42 mean?",[3]],
+    ["exact","How do I resolve ERR-24?",[4]],
+    ["exact","Which plan can export reports as CSV?",[8]],
+    ["exact","Who can download invoices?",[5]],
+    ["exact","When does a password reset link expire?",[2]],
+    ["paraphrase","Can I get my money back if I paid for a year yesterday?",[0]],
+    ["paraphrase","How long can I recover work I accidentally erased?",[7]],
+    ["paraphrase","How many teammates can I invite while testing the product?",[6]],
+    ["paraphrase","I lost my authenticator. How do I get back in?",[11]],
+    ["paraphrase","Where should I send a request to redirect receipts to another address?",[10]],
+    ["multi","Compare refund rules for annual and monthly plans.",[0,1]],
+    ["multi","Compare report export options on free and Pro accounts.",[8,9]]
+  ]
+}

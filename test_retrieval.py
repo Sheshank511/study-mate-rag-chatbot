@@ -23,7 +23,7 @@ class RetrievalTests(unittest.TestCase):
         db = Mock()
         db.similarity_search.return_value = self.docs[1:]
         a, b, c = self.docs
-        self.assertEqual(hybrid_search("C++", self.index, db), [b, a, c])
+        self.assertEqual(hybrid_search("C++", self.index, db), [b, c, a])
 
     def test_semantic_only(self):
         db = Mock()

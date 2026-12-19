@@ -34,11 +34,17 @@ class BM25:
 
 def hybrid_search(query, bm25, vector_db, limit=4):
     semantic = vector_db.similarity_search(query=query, k=10)
+    return fuse(bm25.search(query), semantic, limit)
+
+
+def fuse(lexical, semantic, limit=4):
     scores = Counter()
     docs = {}
-    for ranking in (bm25.search(query), semantic):
+
+    for ranking, weight in [(lexical, 0.3), (semantic, 0.7)]:
         for rank, doc in enumerate(ranking, 1):
             key = doc.metadata["chunk_id"]
             docs[key] = doc
-            scores[key] += 1 / (60 + rank)
+            scores[key] += weight / (10 + rank)
+
     return [docs[key] for key, _ in scores.most_common(limit)]
