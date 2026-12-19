@@ -1,9 +1,19 @@
+<<<<<<< HEAD
 # StudyMate | Documentation RAG Assistant
 
 StudyMate is an applied AI project that turns PDFs and public website documentation into a searchable knowledge base. It retrieves relevant passages, generates source-referenced answers and declines to answer when evidence is insufficient.
+=======
+[![StudyMate CI](https://github.com/Sheshank511/study-mate-rag-chatbot/actions/workflows/ci.yml/badge.svg)](https://github.com/Sheshank511/study-mate-rag-chatbot/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/Python-3.11-blue)
+![Docker](https://img.shields.io/badge/Docker-Containerized-2496ED)
+![Tests](https://img.shields.io/badge/Tests-18%20Passed-brightgreen)
+![Streamlit](https://img.shields.io/badge/Streamlit-App-FF4B4B)
 
-## Features
+>>>>>>> 4036a16 (Enhance RAG evaluation, Docker support, CI and documentation)
 
+## Docker Deployment
+
+<<<<<<< HEAD
 - Ingest a searchable PDF or up to 10 explicit public HTML/plain-text documentation URLs.
 - Extract and chunk readable text while preserving source URLs and PDF page numbers.
 - Retrieve with a custom BM25 index and Gemini dense embeddings. Weighted reciprocal rank fusion selects the top four unique passages.
@@ -51,10 +61,23 @@ These are small-sample, synthetic, LLM-judged results. They measure different st
 ## Run locally
 
 Requires Python 3.11 and a Gemini API key.
+=======
+StudyMate supports containerized execution using Docker,
+ensuring dependency isolation, portability and consistent
+execution across development environments.
+
+### Prerequisites
+
+- Docker Desktop or Docker Engine
+- Google Gemini API key
+
+### Clone the Repository
+>>>>>>> 4036a16 (Enhance RAG evaluation, Docker support, CI and documentation)
 
 ```bash
 git clone https://github.com/Sheshank511/study-mate-rag-chatbot.git
 cd study-mate-rag-chatbot
+<<<<<<< HEAD
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
@@ -66,10 +89,77 @@ Create a local `.env` file:
 GOOGLE_API_KEY=YOUR_API_KEY
 ```
 
-```bash
-python -m streamlit run app.py
+=======
 ```
 
+### Configure Environment Variables
+
+Create a `.env` file in the project root:
+
+```dotenv
+GOOGLE_API_KEY=your_api_key_here
+```
+
+Do not surround the API key with quotation marks when
+using Docker's `--env-file` option.
+
+### Build the Docker Image
+
+```bash
+docker build -t studymate:1.0 .
+```
+
+### Run the Application
+
+```bash
+docker run -d \
+  --name studymate-container \
+  --env-file .env \
+  -p 127.0.0.1:8501:8501 \
+  studymate:1.0
+```
+
+Access StudyMate at http://localhost:8501.
+
+### Container Management
+
+```bash
+# View running containers
+docker ps
+
+# View application logs
+docker logs studymate-container
+
+# Stop the application
+docker stop studymate-container
+
+# Restart the application
+docker start studymate-container
+
+# Remove the stopped container
+docker rm studymate-container
+```
+
+## Automated Testing
+
+StudyMate uses Pytest to validate retrieval, answer
+generation logic, website ingestion and benchmark components.
+
+### Run Tests Locally
+
+```bash
+pip install -r requirements.txt
+python -m pytest -q
+```
+
+### Run Tests Inside Docker
+
+>>>>>>> 4036a16 (Enhance RAG evaluation, Docker support, CI and documentation)
+```bash
+docker run --rm studymate:1.0 python -m pytest -q
+```
+
+<<<<<<< HEAD
 Select either PDF or website documentation, index the content, ask a question, and expand the retrieved sources to inspect the evidence. Website ingestion supports explicitly supplied, publicly accessible static pages; JavaScript-rendered pages and authenticated content are beyond the current scope.
 
 ## Reproduce the evaluation
@@ -108,3 +198,85 @@ The retrieval benchmark exports question-level results to `comparison.csv` (over
 | `test_*.py` | Automated retrieval, website and scoring tests |
 
 API keys, local virtual environments, embedding caches and generated evaluation outputs are ignored by Git.
+=======
+### Validation Results
+
+| Metric | Result |
+|---|---|
+| Automated tests passed | 18/18 |
+| Subtests passed | 3/3 |
+| Container test execution time | 0.65 seconds |
+| Docker image disk usage | 959 MB |
+| Python runtime | 3.11 |
+| Base image | python:3.11-slim |
+
+Results are from the local Docker validation run.
+Execution time and image size may vary across environments.
+
+## Continuous Integration
+
+StudyMate includes a GitHub Actions CI workflow that
+automatically validates code changes.
+
+### Workflow Triggers
+
+- Pushes to the main branch
+- Pull requests targeting the main branch
+- Manual workflow execution
+
+### CI Pipeline
+
+```mermaid
+flowchart TD
+    A[Git Push or Pull Request] --> B[GitHub Actions]
+    B --> C[Set Up Python 3.11]
+    C --> D[Install Dependencies]
+    D --> E[Run Pytest]
+    E --> F{Tests Passed?}
+    F -->|Yes| G[Build Docker Image]
+    F -->|No| H[CI Failure]
+    G --> I[Run Tests Inside Docker]
+    I --> J{Tests Passed?}
+    J -->|Yes| K[CI Success]
+    J -->|No| H
+```
+
+The workflow validates the application in both a fresh
+Python environment and an isolated Docker container.
+
+Workflow configuration: `.github/workflows/ci.yml`
+
+## Security and Reliability
+
+- API credentials excluded from version control.
+- Secrets excluded from Docker build context.
+- Runtime credential injection through environment variables.
+- Localhost-only port binding for local Docker execution.
+- Dependency isolation using Docker.
+- Embedding caching to reduce redundant API calls.
+- API rate limiting and model fallback.
+- Source-grounded answer generation with citations.
+- Automated regression testing.
+- Continuous integration through GitHub Actions.
+
+## Engineering Highlights
+
+- Hybrid lexical and semantic retrieval.
+- Reciprocal Rank Fusion for retrieval aggregation.
+- Quantitative retrieval evaluation.
+- Modular retrieval and answer generation components.
+- PDF and website ingestion.
+- Containerized application execution.
+- Automated testing across Python and Docker environments.
+- GitHub Actions continuous integration.
+
+## Future Improvements
+
+- Persistent vector database integration.
+- Multi-document retrieval and management.
+- Expanded answer faithfulness evaluation.
+- LLM observability and tracing.
+- Docker image size optimization.
+- Dependency version pinning.
+- Automated cloud deployment.
+>>>>>>> 4036a16 (Enhance RAG evaluation, Docker support, CI and documentation)

@@ -1,15 +1,26 @@
 .env
-.env/
+.env.*
+!.env.example
+
+env/
+venv/
+.venv/
+
+
 __pycache__/
 *.pyc
+.pytest_cache/
 
-uploaded_document.pdf
 
-.vscode/
-.idea/
+.ipynb_checkpoints/
+
+.benchmark_cache/
+
 
 .DS_Store
+.streamlit/secrets.toml
 
+<<<<<<< HEAD
 *.log
 
 .benchmark_cache/
@@ -23,3 +34,7 @@ venv/
 .ipynb_checkpoints/
 bm25.csv
 comparison.csv
+=======
+uploaded_document.pdf
+Assignment.pdf
+>>>>>>> 4036a16 (Enhance RAG evaluation, Docker support, CI and documentation)

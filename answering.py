@@ -1,7 +1,10 @@
 """Shared answer generation and source formatting for the app and evaluator."""
 from contextlib import nullcontext
 from os import getenv
+<<<<<<< HEAD
 from time import sleep
+=======
+>>>>>>> 4036a16 (Enhance RAG evaluation, Docker support, CI and documentation)
 
 from langchain_google_genai import ChatGoogleGenerativeAI
 
@@ -25,6 +28,7 @@ def generate_answer(prompt, model_context=None, on_fallback=None):
                 max_retries=1,
             )
             with (model_context(model) if model_context else nullcontext()):
+<<<<<<< HEAD
                 try:
                     result = llm.invoke(prompt)
                 except Exception as exc:
@@ -33,6 +37,9 @@ def generate_answer(prompt, model_context=None, on_fallback=None):
                         raise
                     sleep(2)
                     result = llm.invoke(prompt)
+=======
+                result = llm.invoke(prompt)
+>>>>>>> 4036a16 (Enhance RAG evaluation, Docker support, CI and documentation)
             if isinstance(result.content, list):
                 answer = "".join(
                     item.get("text", "") for item in result.content
@@ -45,7 +52,11 @@ def generate_answer(prompt, model_context=None, on_fallback=None):
             return answer, model
         except Exception as exc:
             message = str(exc).lower()
+<<<<<<< HEAD
             recoverable = type(exc).__name__ in {"ConnectError", "ConnectTimeout", "RemoteProtocolError"} or any(
+=======
+            recoverable = any(
+>>>>>>> 4036a16 (Enhance RAG evaluation, Docker support, CI and documentation)
                 term in message for term in (
                     "timeout", "timed out", "deadline", "429", "resource_exhausted",
                     "404", "not_found", "500", "502", "503", "504",

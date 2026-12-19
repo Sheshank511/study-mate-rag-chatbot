@@ -1,0 +1,13 @@
+method,category,query,gold,retrieved,hit@4,recall@4,mrr@4
+BM25,exact,What does ERR-42 mean?,[3],[3],1,1.0,1.0
+BM25,exact,How do I resolve ERR-24?,[4],[4],1,1.0,1.0
+BM25,exact,Which plan can export reports as CSV?,[8],"[8, 0, 9, 5]",1,1.0,1.0
+BM25,exact,Who can download invoices?,[5],"[5, 8, 11]",1,1.0,1.0
+BM25,exact,When does a password reset link expire?,[2],"[2, 11, 9, 3]",1,1.0,1.0
+BM25,paraphrase,Can I get my money back if I paid for a year yesterday?,[0],"[11, 6, 7, 5]",0,0.0,0
+BM25,paraphrase,How long can I recover work I accidentally erased?,[7],"[5, 8, 11]",0,0.0,0
+BM25,paraphrase,How many teammates can I invite while testing the product?,[6],"[5, 8, 11, 4]",0,0.0,0
+BM25,paraphrase,I lost my authenticator. How do I get back in?,[11],[7],0,0.0,0
+BM25,paraphrase,Where should I send a request to redirect receipts to another address?,[10],"[2, 10, 11, 9]",1,1.0,0.5
+BM25,multi,Compare refund rules for annual and monthly plans.,"[0, 1]","[1, 0, 6, 8]",1,1.0,1.0
+BM25,multi,Compare report export options on free and Pro accounts.,"[8, 9]","[8, 9, 6]",1,1.0,1.0
