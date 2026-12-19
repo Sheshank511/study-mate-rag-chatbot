@@ -6,7 +6,7 @@ An AI-powered PDF Question Answering chatbot built using LangChain, Google Gemin
 
 - Upload any PDF
 - Ask questions about the document
-- Semantic Search using Google Embeddings
+- Hybrid search using BM25 and Google embeddings. Reciprocal rank fusion combines up to 10 results per method and sends the top 4 unique chunks to Gemini. Expand the answer to inspect retrieved passages and pages.
 - RAG (Retrieval-Augmented Generation)
 - Streamlit Chat UI
 

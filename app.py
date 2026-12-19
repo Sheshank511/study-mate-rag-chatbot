@@ -3,6 +3,7 @@ load_dotenv()
 
 import streamlit as st
 from time import sleep
+from retrieval import BM25, hybrid_search
 
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
@@ -41,6 +42,13 @@ def document_process(path):
 
     docs = splitter.split_documents(docs)
 
+    if not docs:
+        st.error("No text found. Please upload a searchable PDF.")
+        st.stop()
+
+    for index, doc in enumerate(docs):
+        doc.metadata["chunk_id"] = index
+
     embeddings = GoogleGenerativeAIEmbeddings(
         model="gemini-embedding-001"
     )
@@ -50,6 +58,7 @@ def document_process(path):
         embedding=embeddings,
     )
 
+    st.session_state.bm25 = BM25(docs)
     st.session_state.vector_db = vector_db
     st.session_state.document_uploaded = True
 
@@ -96,15 +105,10 @@ if st.session_state.document_uploaded:
 
         with st.spinner("Searching..."):
 
-            documents = st.session_state.vector_db.similarity_search(
-                query=query,
-                k=2
+            documents = hybrid_search(
+                query, st.session_state.bm25, st.session_state.vector_db
             )
-
-            context = ""
-
-            for doc in documents:
-                context += doc.page_content + "\n\n"
+            context = "\n\n".join(doc.page_content for doc in documents)
 
             prompt = f"""
 You are a helpful assistant.
@@ -132,6 +136,10 @@ If the answer is not available in the context, reply:
                 answer = result.content
 
             st.chat_message("assistant").write(answer)
+            with st.expander("Retrieved passages · BM25 + semantic search"):
+                for doc in documents:
+                    st.caption(f"Page {doc.metadata['page'] + 1}")
+                    st.text(doc.page_content)
 
 # ---------------- Reset Button ----------------
 
@@ -140,6 +148,7 @@ if st.session_state.document_uploaded:
     if st.button("Upload Another PDF"):
 
         st.session_state.document_uploaded = False
+        st.session_state.bm25 = None
         st.session_state.vector_db = None
 
         st.rerun()
