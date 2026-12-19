@@ -1,40 +1,35 @@
+# Secrets
 .env
+.env/
 .env.*
 !.env.example
+.streamlit/secrets.toml
 
+# Virtual environments
 env/
 venv/
 .venv/
 
-
+# Python cache
 __pycache__/
 *.pyc
 .pytest_cache/
 
-
+# IDE files
+.vscode/
+.idea/
 .ipynb_checkpoints/
 
+# Generated benchmark artifacts
 .benchmark_cache/
-
-
-.DS_Store
-.streamlit/secrets.toml
-
-<<<<<<< HEAD
-*.log
-
-.benchmark_cache/
-
 evaluation_results/
-
-# Local virtual environments and generated benchmark outputs
-env/
-.venv/
-venv/
-.ipynb_checkpoints/
 bm25.csv
 comparison.csv
-=======
+
+# Local documents
 uploaded_document.pdf
 Assignment.pdf
->>>>>>> 4036a16 (Enhance RAG evaluation, Docker support, CI and documentation)
+
+# System files and logs
+.DS_Store
+*.log

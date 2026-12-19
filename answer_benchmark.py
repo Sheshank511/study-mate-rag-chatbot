@@ -32,10 +32,7 @@ JUDGE_MODEL = "gemini-3.6-flash"
 JUDGE_FALLBACK_MODEL = "gemini-3.5-flash-lite"
 # Earlier evaluator version. Its saved answers use the unchanged generation prompt.
 LEGACY_PIPELINE = "7304dce49736276dac71da59b7c08ddd20498e2b2cc88f733d52799478fed556"
-<<<<<<< HEAD
 PREVIOUS_RETRY_PIPELINE = "373fe5504474135139f482d251fc89af2b0621e017a8c9dbc7276583485bb7c3"
-=======
->>>>>>> 4036a16 (Enhance RAG evaluation, Docker support, CI and documentation)
 K = 4
 
 
@@ -119,26 +116,17 @@ def error_description(exc):
     return f"{type(exc).__name__} (HTTP {code})" if code is not None else type(exc).__name__
 
 
-<<<<<<< HEAD
 def evaluate_answer(prompt, primary, fallback, pause, preferred=None):
     models = list(dict.fromkeys(model for model in (primary, fallback) if model))
     if preferred in models:
         models.remove(preferred)
         models.insert(0, preferred)
-=======
-def evaluate_answer(prompt, primary, fallback, pause):
-    models = list(dict.fromkeys(model for model in (primary, fallback) if model))
->>>>>>> 4036a16 (Enhance RAG evaluation, Docker support, CI and documentation)
     for index, model in enumerate(models):
         try:
             pause()
             print(f"  Judging with {model}...", flush=True)
             judge = ChatGoogleGenerativeAI(
-<<<<<<< HEAD
                 model=model, thinking_level="low" if model == primary else "minimal",
-=======
-                model=model, thinking_level="low" if index == 0 else "minimal",
->>>>>>> 4036a16 (Enhance RAG evaluation, Docker support, CI and documentation)
                 max_output_tokens=2048, timeout=30, max_retries=1, temperature=0,
             ).with_structured_output(Judgment, method="json_schema")
             result = judge.invoke(prompt)
@@ -147,11 +135,7 @@ def evaluate_answer(prompt, primary, fallback, pause):
             return result, model
         except Exception as exc:
             detail = str(exc).lower()
-<<<<<<< HEAD
             transient = type(exc).__name__ in {"ServerError", "ValidationError", "OutputParserException", "ConnectError", "ConnectTimeout", "RemoteProtocolError"} or any(
-=======
-            transient = type(exc).__name__ in {"ServerError", "ValidationError", "OutputParserException"} or any(
->>>>>>> 4036a16 (Enhance RAG evaluation, Docker support, CI and documentation)
                 term in detail for term in (
                     "timeout", "timed out", "deadline", "429", "resource_exhausted",
                     "404", "not_found", "500", "502", "503", "504", "unavailable",
@@ -289,7 +273,6 @@ def main():
         expected_legacy["pipeline"] = LEGACY_PIPELINE
         # Upgrade only this known previous version, with the same data and
         # generation settings, before any judgments have completed.
-<<<<<<< HEAD
         previous_retry = dict(config, pipeline=PREVIOUS_RETRY_PIPELINE)
         if previous == previous_retry or (previous == expected_legacy and all(
             row.get("status") != "scored" for row in state["rows"].values()
@@ -297,14 +280,6 @@ def main():
             state["config"] = config
             save_json(output, state)
             print("Upgraded checkpoint; keeping saved answers and judgments.", flush=True)
-=======
-        if previous == expected_legacy and all(
-            row.get("status") != "scored" for row in state["rows"].values()
-        ):
-            state["config"] = config
-            save_json(output, state)
-            print("Upgraded checkpoint; keeping previously generated answers.", flush=True)
->>>>>>> 4036a16 (Enhance RAG evaluation, Docker support, CI and documentation)
         else:
             parser.error("Checkpoint belongs to another configuration. Choose a different --output path.")
     rows = state["rows"]
@@ -321,7 +296,6 @@ def main():
     if args.method != "bm25" and any(rows.get(q["question"], {}).get("status") != "generated" for q in pending):
         db = InMemoryVectorStore.from_documents(docs, CachedGeminiEmbeddings())
 
-<<<<<<< HEAD
     # Prefer the most recent successful judge. Its existing model-specific
     # settings remain the same, even when its priority changes.
     preferred_judge = next((
@@ -331,8 +305,6 @@ def main():
     if preferred_judge and preferred_judge != args.judge_model:
         print(f"Reusing successful judge {preferred_judge}.", flush=True)
 
-=======
->>>>>>> 4036a16 (Enhance RAG evaluation, Docker support, CI and documentation)
     made_call = False
 
     def pause():
@@ -373,14 +345,9 @@ def main():
                 print("  Using saved answer.", flush=True)
             judgment, judge_model = evaluate_answer(
                 judge_prompt(query, [data["passages"][i] for i in question["gold"]], row["retrieved"], row["answer"]),
-<<<<<<< HEAD
                 args.judge_model, args.judge_fallback_model, pause, preferred=preferred_judge,
             )
             preferred_judge = judge_model
-=======
-                args.judge_model, args.judge_fallback_model, pause,
-            )
->>>>>>> 4036a16 (Enhance RAG evaluation, Docker support, CI and documentation)
             row["judge_model"] = judge_model
             row.update(score_answer(judgment, row["answer"], bool(question["gold"]), len(row["retrieved"])))
             row["status"] = "scored"
